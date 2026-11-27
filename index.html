@@ -218,7 +218,7 @@ function render(){
         <div class="title">${esc(c.t)}</div>
         <div class="desc">${esc(c.d)}</div>
         <div class="meta">${esc(c.n)}</div>
-        <button class="btn">开始上课</button>
+       <button class="btn" onclick="startCourse(c)">开始上课</button>
       </div>
     </div>`).join(""):'<div class="empty">没有匹配的课程，换个关键词试试</div>';
 }
@@ -227,7 +227,7 @@ chips.forEach(ch=>ch.addEventListener("click",()=>{
   ch.classList.add("active");active=ch.dataset.g;render();
 }));
 document.getElementById("searchInput").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();render();});
-function startCourse(t){alert("开始上课："+t+"\n（此处可替换为你的课程 HTML 文件链接）");}
+function startCourse(item){<br/>  if(item.u){<br/>    window.location.href = item.u;<br/>  }else{<br/>    alert("开始上课："+item.t);<br/>  }<br/>}
 render();
 </script>
 </body>
