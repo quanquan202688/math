@@ -218,8 +218,7 @@ function render(){
       <div class="desc">${esc(course.d)}</div>
       <div class="meta">${esc(course.n)}</div>
       <button class="btn" onclick='startCourse(${JSON.stringify(course)})'>开始上课</button>
-    </div>
-`).join(""):`<div class="empty">没有匹配的课程，换个关键词试试</div>`;
+  
     </div>`).join(""):'<div class="empty">没有匹配的课程，换个关键词试试</div>';
 }
 chips.forEach(ch=>ch.addEventListener("click",()=>{
