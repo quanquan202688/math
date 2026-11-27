@@ -209,7 +209,6 @@ function render(){
   const list=C.filter(c=>(active==="all"||c.g===active)&&(!kw||(c.t+c.d).toLowerCase().includes(kw)));
   document.getElementById("count").textContent=list.length;
   grid.innerHTML=list.length?list.map(c=>`
-    <div class="card" onclick="startCourse('${esc(c.t)}')">
       <div class="thumb" style="background:linear-gradient(135deg,${c.c1}33,${c.c2}55)">
         <div class="badge">${{ "7a":"七上","7b":"七下","8a":"八上","8b":"八下","9a":"九上","9b":"九下" }[c.g]}</div>
         <svg viewBox="0 0 100 100">${ICONS[c.s]}</svg>
@@ -218,7 +217,7 @@ function render(){
         <div class="title">${esc(c.t)}</div>
         <div class="desc">${esc(c.d)}</div>
         <div class="meta">${esc(c.n)}</div>
-       <button class="btn" onclick="startCourse(c)">开始上课</button>
+       <button class="btn" onclick='startCourse(${JSON.stringify(C)})'>开始上课</button>
       </div>
     </div>`).join(""):'<div class="empty">没有匹配的课程，换个关键词试试</div>';
 }
@@ -227,7 +226,7 @@ chips.forEach(ch=>ch.addEventListener("click",()=>{
   ch.classList.add("active");active=ch.dataset.g;render();
 }));
 document.getElementById("searchInput").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();render();});
-function startCourse(item){<br/>  if(item.u){<br/>    window.location.href = item.u;<br/>  }else{<br/>    alert("开始上课："+item.t);<br/>  }<br/>}
+function startCourse(item){if(item.u){ window.location.href = item.u; }else{  alert("开始上课："+item.t); }}}
 render();
 </script>
 </body>
