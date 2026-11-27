@@ -144,8 +144,7 @@ const C = [
   {g:"7a",t:"生物体的结构层次",d:"从细胞到器官，剖开显微镜下的世界。",n:"第二章 · 共 10 节",c1:"#4ade80",c2:"#15803d",s:"cell"},
   {g:"7a",t:"地球与地图",d:"经纬网、比例尺与等高线的三维演示。",n:"第三章 · 共 6 节",c1:"#38bdf8",c2:"#0e7490",s:"globe"},
   {g:"7a",t:"多种多样的运动",d:"观察生活中常见的运动现象与参照物。",n:"第四章 · 共 7 节",c1:"#facc15",c2:"#b45309",s:"motion"},
-  {g:"7a",t:"等腰三角形",d:"等腰三角形动态演示课件",n:"七年级上册",c:"#2563eb",u:"courses/dengyaosanjiaoxing.html"},
-  
+  {g:"7a",t:"等腰三角形",d:"等腰三角形性质与动态演示课件。",n:"几何专题 · 1 节",c1:"#f472b6",c2:"#9d174d",s:"triangle",url:"courses/dengyaosanjiaoxing.html"},
   // 七下
   {g:"7b",t:"声与听觉",d:"声音的产生、传播与三维波形实验。",n:"第一章 · 共 9 节",c1:"#a78bfa",c2:"#5b21b6",s:"wave"},
   {g:"7b",t:"光与眼睛",d:"光的直线传播、反射与成像规律。",n:"第二章 · 共 8 节",c1:"#fb923c",c2:"#b45309",s:"light"},
@@ -198,6 +197,7 @@ const ICONS = {
   eco:'<path d="M50 30c-18 10-24 24-24 36h48c0-12-6-26-24-36z" fill="#34d399"/><rect x="44" y="66" width="12" height="14" fill="#065f46"/><circle cx="30" cy="34" r="8" fill="#fbbf24"/>',
   metal:'<path d="M30 70h40l6-14H24z" fill="#94a3b8"/><rect x="40" y="36" width="20" height="20" fill="#64748b"/><path d="M44 36v-6h12v6" stroke="#334155" stroke-width="3"/><circle cx="50" cy="46" r="4" fill="#f97316"/>',
   health:'<circle cx="50" cy="50" r="30" fill="none" stroke="#f472b6" stroke-width="4"/><path d="M50 78C38 66 32 58 32 50a10 10 0 0 1 18-5 10 10 0 0 1 18 5c0 8-6 16-18 28z" fill="#fb7185"/>',
+  triangle:'<path d="M50 22 82 76H18z" fill="#fbcfe8" stroke="#9d174d" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="60" r="5" fill="#9d174d"/>',
 };
 
 function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
@@ -206,19 +206,20 @@ const chips=[...document.querySelectorAll(".chip")];
 let active="all",kw="";
 
 function render(){
-  const list=C.filter(course=>(active==="all"||course.g===active)&&(!kw||(course.t+c.d).toLowerCase().includes(kw)));
+  const list=C.filter(c=>(active==="all"||c.g===active)&&(!kw||(c.t+c.d).toLowerCase().includes(kw)));
   document.getElementById("count").textContent=list.length;
-  grid.innerHTML=list.length?list.map(course=>`
-    <div class="thumb" style="background:linear-gradient(135deg,${course.c1}33,${course.c2}55)">
-      <div class="badge">{{"7a":"七上","7b":"七下","8a":"八上","8b":"八下","9a":"九上","9b":"九下"}[course.g]}</div>
-      <svg viewBox="0 0 100 100">${ICONS[course.s]}</svg>
-    </div>
-    <div class="body">
-      <div class="title">${esc(course.t)}</div>
-      <div class="desc">${esc(course.d)}</div>
-      <div class="meta">${esc(course.n)}</div>
-      <button class="btn" onclick='startCourse(${JSON.stringify(course)})'>开始上课</button>
-  
+  grid.innerHTML=list.length?list.map(c=>`
+    <div class="card" onclick='startCourse(${JSON.stringify(c).replace(/'/g,"\\'")})'>
+      <div class="thumb" style="background:linear-gradient(135deg,${c.c1}33,${c.c2}55)">
+        <div class="badge">${{ "7a":"七上","7b":"七下","8a":"八上","8b":"八下","9a":"九上","9b":"九下" }[c.g]}</div>
+        <svg viewBox="0 0 100 100">${ICONS[c.s]}</svg>
+      </div>
+      <div class="body">
+        <div class="title">${esc(c.t)}</div>
+        <div class="desc">${esc(c.d)}</div>
+        <div class="meta">${esc(c.n)}</div>
+        <button class="btn">开始上课</button>
+      </div>
     </div>`).join(""):'<div class="empty">没有匹配的课程，换个关键词试试</div>';
 }
 chips.forEach(ch=>ch.addEventListener("click",()=>{
@@ -227,13 +228,13 @@ chips.forEach(ch=>ch.addEventListener("click",()=>{
 }));
 document.getElementById("searchInput").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();render();});
 function startCourse(item){
-  if(item.u){
-    window.location.href = item.u;
+  if(item.url){
+    window.location.href = item.url;
   }else{
-    alert("开始上课:"+item.t);
+    alert("开始上课："+item.t);
   }
 }
 render();
-</script>s
+</script>
 </body>
 </html>
