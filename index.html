@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程库 · 实验室</title>
+<style>
+  :root{
+    --nav:#0b2b5e;
+    --nav2:#123a7c;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --chip:#eef2f8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
+  body{background:var(--bg);color:var(--text);}
+
+  /* ===== 顶部导航 ===== */
+  nav{
+    background:linear-gradient(90deg,var(--nav) 0%,var(--nav2) 100%);
+    color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 48px;
+    position:sticky;top:0;z-index:10;
+    box-shadow:0 2px 8px rgba(11,43,94,.25);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;}
+  .logo .mark{
+    width:32px;height:32px;border-radius:8px;
+    background:linear-gradient(135deg,#3b82f6,#06b6d4);
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .logo .en{font-size:12px;font-weight:400;opacity:.75;margin-left:2px;}
+  .menu{display:flex;gap:28px;font-size:14px;}
+  .menu a{color:rgba(255,255,255,.85);text-decoration:none;transition:.2s;}
+  .menu a.active,.menu a:hover{color:#fff;font-weight:600;}
+  .menu a.active{border-bottom:2px solid #60a5fa;padding-bottom:4px;}
+
+  /* ===== 页头 ===== */
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+  header{padding:36px 0 8px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  .lib-tag{font-size:12px;letter-spacing:3px;color:var(--blue);font-weight:700;}
+  h1{font-size:30px;margin:6px 0 8px;}
+  .sub{color:var(--muted);font-size:14px;}
+  .sub b{color:var(--blue);}
+  .search{
+    display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dbe3ee;
+    border-radius:24px;padding:10px 18px;width:320px;box-shadow:0 1px 4px rgba(0,0,0,.04);
+  }
+  .search input{border:none;outline:none;flex:1;font-size:14px;background:transparent;}
+  .search svg{flex-shrink:0;}
+
+  /* ===== 筛选标签 ===== */
+  .filters{display:flex;gap:12px;margin:26px 0 8px;flex-wrap:wrap;}
+  .chip{
+    padding:8px 22px;border-radius:20px;border:1px solid #dbe3ee;background:#fff;
+    font-size:14px;color:var(--muted);cursor:pointer;transition:.2s;user-select:none;
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue);}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;box-shadow:0 4px 10px rgba(37,99,235,.3);}
+
+  /* ===== 课程网格 ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin:22px 0 60px;}
+  .card{
+    background:var(--card);border-radius:14px;overflow:hidden;
+    box-shadow:0 1px 6px rgba(15,40,90,.08);transition:.25s;cursor:pointer;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(15,40,90,.15);}
+  .thumb{height:150px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .thumb svg{width:110px;height:110px;}
+  .badge{
+    position:absolute;top:10px;left:10px;background:rgba(255,255,255,.9);color:var(--blue);
+    font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;
+  }
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .title{font-size:16px;font-weight:700;}
+  .desc{font-size:12px;color:var(--muted);line-height:1.5;flex:1;}
+  .meta{font-size:12px;color:#94a3b8;}
+  .btn{
+    align-self:flex-start;background:var(--blue);color:#fff;border:none;border-radius:16px;
+    padding:6px 16px;font-size:13px;cursor:pointer;transition:.2s;
+  }
+  .btn:hover{background:var(--blue-dark);}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:14px;}
+
+  footer{background:var(--nav);color:rgba(255,255,255,.7);text-align:center;padding:20px;font-size:13px;}
+
+  @media (max-width:640px){
+    nav,header{padding-left:20px;padding-right:20px;}
+    .wrap{padding:0 20px;}
+    .menu{gap:14px;font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="mark">⚗️</div>实验室<span class="en">Lab</span></div>
+  <div class="menu">
+    <a href="#">首页</a>
+    <a href="#" class="active">课程库</a>
+    <a href="#">使用方法</a>
+    <a href="#">关于</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="lib-tag">LIBRARY</div>
+      <h1>课程库</h1>
+      <div class="sub"><b id="count">24</b> 门课程上线，同步教材章节持续更新</div>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索课程、知识点或章节">
+    </div>
+  </header>
+
+  <div class="filters" id="filters">
+    <div class="chip active" data-g="all">全部</div>
+    <div class="chip" data-g="7a">七上</div>
+    <div class="chip" data-g="7b">七下</div>
+    <div class="chip" data-g="8a">八上</div>
+    <div class="chip" data-g="8b">八下</div>
+    <div class="chip" data-g="9a">九上</div>
+    <div class="chip" data-g="9b">九下</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>实验室 · 每门课是一个能拖、能调、能剖开看的 3D 世界</footer>
+
+<script>
+const C = [
+  // 七上
+  {g:"7a",t:"科学观察与测量",d:"长度、体积与温度的测量入门，动手使用常见实验器材。",n:"第一章 · 共 8 节",c1:"#60a5fa",c2:"#1e40af",s:"ruler"},
+  {g:"7a",t:"生物体的结构层次",d:"从细胞到器官，剖开显微镜下的世界。",n:"第二章 · 共 10 节",c1:"#4ade80",c2:"#15803d",s:"cell"},
+  {g:"7a",t:"地球与地图",d:"经纬网、比例尺与等高线的三维演示。",n:"第三章 · 共 6 节",c1:"#38bdf8",c2:"#0e7490",s:"globe"},
+  {g:"7a",t:"多种多样的运动",d:"观察生活中常见的运动现象与参照物。",n:"第四章 · 共 7 节",c1:"#facc15",c2:"#b45309",s:"motion"},
+  // 七下
+  {g:"7b",t:"声与听觉",d:"声音的产生、传播与三维波形实验。",n:"第一章 · 共 9 节",c1:"#a78bfa",c2:"#5b21b6",s:"wave"},
+  {g:"7b",t:"光与眼睛",d:"光的直线传播、反射与成像规律。",n:"第二章 · 共 8 节",c1:"#fb923c",c2:"#b45309",s:"light"},
+  {g:"7b",t:"植物的一生",d:"种子萌发到开花结果的全过程解剖。",n:"第三章 · 共 7 节",c1:"#34d399",c2:"#047857",s:"plant"},
+  {g:"7b",t:"力与运动",d:"重力、弹力、摩擦力的可调节实验。",n:"第四章 · 共 9 节",c1:"#f472b6",c2:"#9d174d",s:"force"},
+  // 八上
+  {g:"8a",t:"水循环与水资源",d:"水循环的原理和意义，动态演示蒸发与降水。",n:"第一章 · 共 6 节",c1:"#22d3ee",c2:"#155e75",s:"water"},
+  {g:"8a",t:"大气压强",d:"大气压强的存在与流速压强的经典实验。",n:"第二章 · 共 8 节",c1:"#818cf8",c2:"#3730a3",s:"pressure"},
+  {g:"8a",t:"物质的构成",d:"分子运动与扩散现象，把粒子世界放大十万倍。",n:"第三章 · 共 7 节",c1:"#2dd4bf",c2:"#0f766e",s:"molecule"},
+  {g:"8a",t:"电路初探",d:"电流、电压与串并联电路的搭建实验。",n:"第四章 · 共 10 节",c1:"#fbbf24",c2:"#a16207",s:"circuit"},
+  // 八下
+  {g:"8b",t:"电与磁",d:"电磁感应、电动机与发电机原理演示。",n:"第一章 · 共 9 节",c1:"#f59e0b",c2:"#92400e",s:"magnet"},
+  {g:"8b",t:"光合与呼吸作用",d:"植物如何把光变成能量，剖开叶片看过程。",n:"第二章 · 共 8 节",c1:"#4ade80",c2:"#166534",s:"leaf"},
+  {g:"8b",t:"模型与符号",d:"化学符号的由来与常见物质的表示方法。",n:"第三章 · 共 6 节",c1:"#60a5fa",c2:"#1e3a8a",s:"symbol"},
+  {g:"8b",t:"人体生理与健康",d:"消化、循环与神经系统的 3D 人体漫游。",n:"第四章 · 共 10 节",c1:"#fb7185",c2:"#9f1239",s:"heart"},
+  // 九上
+  {g:"9a",t:"物质的性质与转化",d:"酸碱盐的反应规律，硫酸工业全流程。",n:"第一章 · 共 9 节",c1:"#f97316",c2:"#7c2d12",s:"flask"},
+  {g:"9a",t:"能量转化与守恒",d:"动能、势能与机械能守恒的定量实验。",n:"第二章 · 共 8 节",c1:"#38bdf8",c2:"#0c4a6e",s:"energy"},
+  {g:"9a",t:"遗传与进化",d:"DNA 双螺旋结构与遗传规律剖解。",n:"第三章 · 共 7 节",c1:"#a3e635",c2:"#3f6212",s:"dna"},
+  {g:"9a",t:"内能与热机",d:"比热容、热值与内燃机的四个冲程。",n:"第四章 · 共 8 节",c1:"#ef4444",c2:"#7f1d1d",s:"engine"},
+  // 九下
+  {g:"9b",t:"宇宙的起源",d:"从太阳系到星系，宇宙演化的时间轴。",n:"第一章 · 共 6 节",c1:"#8b5cf6",c2:"#312e81",s:"space"},
+  {g:"9b",t:"生态系统",d:"食物链、能量流动与生态平衡沙盘。",n:"第二章 · 共 8 节",c1:"#10b981",c2:"#065f46",s:"eco"},
+  {g:"9b",t:"金属与冶炼",d:"炼铁高炉内部结构与金属活动性顺序。",n:"第三章 · 共 7 节",c1:"#94a3b8",c2:"#334155",s:"metal"},
+  {g:"9b",t:"健康与环境",d:"传染病、免疫与环境可持续发展的综合课题。",n:"第四章 · 共 6 节",c1:"#f472b6",c2:"#831843",s:"health"},
+];
+
+const ICONS = {
+  ruler:'<circle cx="40" cy="20" r="14" fill="#fde68a"/><rect x="14" y="46" width="72" height="26" rx="5" fill="#fbbf24"/><path d="M24 46v9M36 46v13M48 46v9M60 46v13M72 46v9" stroke="#92400e" stroke-width="3"/>',
+  cell:'<circle cx="50" cy="50" r="34" fill="#86efac"/><circle cx="50" cy="50" r="14" fill="#166534"/><circle cx="36" cy="34" r="6" fill="#4ade80"/><circle cx="66" cy="62" r="5" fill="#4ade80"/>',
+  globe:'<circle cx="50" cy="50" r="34" fill="#7dd3fc"/><path d="M30 40c10 8 30 4 40 10M28 60c14-6 34 8 44 0" stroke="#0e7490" stroke-width="4" fill="none"/><ellipse cx="50" cy="50" rx="34" ry="12" fill="none" stroke="#0c4a6e" stroke-width="2"/>',
+  motion:'<circle cx="34" cy="60" r="12" fill="#facc15"/><circle cx="62" cy="60" r="12" fill="#fbbf24"/><path d="M12 40h60" stroke="#b45309" stroke-width="3" stroke-dasharray="6 5"/><path d="M70 34l10 6-10 6" fill="#b45309"/>',
+  wave:'<path d="M10 50q10-24 20 0t20 0 20 0 20 0" stroke="#a78bfa" stroke-width="4" fill="none"/><path d="M10 66q10-14 20 0t20 0 20 0 20 0" stroke="#c4b5fd" stroke-width="3" fill="none"/>',
+  light:'<circle cx="50" cy="30" r="12" fill="#fdba74"/><path d="M50 30L24 70h52z" fill="#fbbf24" opacity=".5"/><path d="M50 30l-26 40M50 30l26 40" stroke="#fb923c" stroke-width="3"/>',
+  plant:'<rect x="42" y="58" width="16" height="14" rx="3" fill="#a16207"/><path d="M50 58c0-12 0-16-10-24 12 2 10 8 10 12 0-10 4-14 14-18-4 12-6 16-14 22" fill="#22c55e"/>',
+  force:'<circle cx="36" cy="56" r="14" fill="#f472b6"/><circle cx="68" cy="56" r="14" fill="#fbcfe8"/><path d="M50 40v-22M44 24l6-8 6 8" stroke="#9d174d" stroke-width="4" fill="none"/>',
+  water:'<path d="M50 16c14 18 22 28 22 38a22 22 0 1 1-44 0c0-10 8-20 22-38z" fill="#67e8f9"/><path d="M38 58c4 6 20 6 24 0" stroke="#155e75" stroke-width="3" fill="none"/>',
+  pressure:'<rect x="26" y="46" width="48" height="20" rx="4" fill="#818cf8"/><path d="M30 46c0-16 40-16 40 0" stroke="#a5b4fc" stroke-width="3" fill="none"/><circle cx="50" cy="30" r="4" fill="#c7d2fe"/><path d="M50 34v10" stroke="#c7d2fe" stroke-width="3"/>',
+  molecule:'<circle cx="36" cy="44" r="10" fill="#2dd4bf"/><circle cx="62" cy="36" r="10" fill="#5eead4"/><circle cx="54" cy="62" r="10" fill="#0d9488"/><path d="M45 48l10-8M46 58l8-2" stroke="#134e4a" stroke-width="3"/>',
+  circuit:'<rect x="20" y="56" width="26" height="14" rx="3" fill="#fbbf24"/><circle cx="70" cy="40" r="10" fill="none" stroke="#f59e0b" stroke-width="3"/><path d="M46 62h30V50M20 56V36h14" stroke="#a16207" stroke-width="3" fill="none"/>',
+  magnet:'<rect x="34" y="26" width="32" height="20" rx="4" fill="#ef4444"/><rect x="34" y="46" width="32" height="20" rx="4" fill="#3b82f6"/><path d="M28 30q-10 16 0 32" stroke="#92400e" stroke-width="3" fill="none"/>',
+  leaf:'<ellipse cx="50" cy="52" rx="26" ry="18" fill="#4ade80"/><path d="M24 52h52M50 34v36" stroke="#166534" stroke-width="3"/><circle cx="62" cy="44" r="5" fill="#bbf7d0"/>',
+  symbol:'<circle cx="40" cy="40" r="12" fill="#60a5fa"/><circle cx="64" cy="54" r="12" fill="#3b82f6"/><path d="M49 45l8 6" stroke="#1e3a8a" stroke-width="4"/><text x="34" y="45" font-size="12" fill="#fff">H</text><text x="58" y="59" font-size="12" fill="#fff">O</text>',
+  heart:'<path d="M50 78C30 62 20 50 20 38a16 16 0 0 1 30-8 16 16 0 0 1 30 8c0 12-10 24-30 40z" fill="#fb7185"/><path d="M36 42h10l4-8 6 14 4-6h10" stroke="#fff" stroke-width="3" fill="none"/>',
+  flask:'<path d="M44 24h12v16l16 30a8 8 0 0 1-7 12H35a8 8 0 0 1-7-12l16-30z" fill="#c2410c" opacity=".85"/><path d="M36 62h28l6 12a8 8 0 0 1-7 8H37a8 8 0 0 1-7-8z" fill="#fb923c"/><circle cx="46" cy="72" r="4" fill="#fff7ed"/><circle cx="58" cy="68" r="3" fill="#fff7ed"/>',
+  energy:'<path d="M56 18 32 56h16l-6 28 26-40H50l6-26z" fill="#38bdf8"/><circle cx="50" cy="50" r="40" fill="none" stroke="#bae6fd" stroke-width="2" stroke-dasharray="4 6"/>',
+  dna:'<path d="M38 16q24 17 0 34t0 34" stroke="#a3e635" stroke-width="4" fill="none"/><path d="M62 16q-24 17 0 34t0 34" stroke="#65a30d" stroke-width="4" fill="none"/><path d="M40 26h20M40 42h20M40 58h20M40 74h20" stroke="#4d7c0f" stroke-width="3"/>',
+  engine:'<rect x="24" y="40" width="52" height="28" rx="6" fill="#ef4444"/><rect x="40" y="24" width="20" height="16" rx="4" fill="#fca5a5"/><path d="M24 68h52M34 40v28M66 40v28" stroke="#7f1d1d" stroke-width="3"/>',
+  space:'<circle cx="50" cy="50" r="18" fill="#c4b5fd"/><ellipse cx="50" cy="50" rx="38" ry="14" fill="none" stroke="#8b5cf6" stroke-width="3" transform="rotate(-18 50 50)"/><circle cx="82" cy="34" r="5" fill="#fcd34d"/>',
+  eco:'<path d="M50 30c-18 10-24 24-24 36h48c0-12-6-26-24-36z" fill="#34d399"/><rect x="44" y="66" width="12" height="14" fill="#065f46"/><circle cx="30" cy="34" r="8" fill="#fbbf24"/>',
+  metal:'<path d="M30 70h40l6-14H24z" fill="#94a3b8"/><rect x="40" y="36" width="20" height="20" fill="#64748b"/><path d="M44 36v-6h12v6" stroke="#334155" stroke-width="3"/><circle cx="50" cy="46" r="4" fill="#f97316"/>',
+  health:'<circle cx="50" cy="50" r="30" fill="none" stroke="#f472b6" stroke-width="4"/><path d="M50 78C38 66 32 58 32 50a10 10 0 0 1 18-5 10 10 0 0 1 18 5c0 8-6 16-18 28z" fill="#fb7185"/>',
+};
+
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+const grid=document.getElementById("grid");
+const chips=[...document.querySelectorAll(".chip")];
+let active="all",kw="";
+
+function render(){
+  const list=C.filter(c=>(active==="all"||c.g===active)&&(!kw||(c.t+c.d).toLowerCase().includes(kw)));
+  document.getElementById("count").textContent=list.length;
+  grid.innerHTML=list.length?list.map(c=>`
+    <div class="card" onclick="startCourse('${esc(c.t)}')">
+      <div class="thumb" style="background:linear-gradient(135deg,${c.c1}33,${c.c2}55)">
+        <div class="badge">${{ "7a":"七上","7b":"七下","8a":"八上","8b":"八下","9a":"九上","9b":"九下" }[c.g]}</div>
+        <svg viewBox="0 0 100 100">${ICONS[c.s]}</svg>
+      </div>
+      <div class="body">
+        <div class="title">${esc(c.t)}</div>
+        <div class="desc">${esc(c.d)}</div>
+        <div class="meta">${esc(c.n)}</div>
+        <button class="btn">开始上课</button>
+      </div>
+    </div>`).join(""):'<div class="empty">没有匹配的课程，换个关键词试试</div>';
+}
+chips.forEach(ch=>ch.addEventListener("click",()=>{
+  chips.forEach(x=>x.classList.remove("active"));
+  ch.classList.add("active");active=ch.dataset.g;render();
+}));
+document.getElementById("searchInput").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();render();});
+function startCourse(t){alert("开始上课："+t+"\n（此处可替换为你的课程 HTML 文件链接）");}
+render();
+</script>
+</body>
+</html>
