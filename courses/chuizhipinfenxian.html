@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>线段垂直平分线 · 性质定理与判定定理</title>
+<style>
+  /* ============ 基础：白色背景 / 46px 字体 / 触屏友好 ============ */
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: #ffffff;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 46px;
+    color: #1f2937;
+    overscroll-behavior: none;
+  }
+  body { max-width: 980px; margin: 0 auto; padding: 18px 18px 60px; }
+
+  /* ============ 标题 ============ */
+  header { text-align: center; padding: 10px 0 22px; }
+  header h1 {
+    font-size: 58px; font-weight: 900; letter-spacing: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { font-size: 40px; color: #64748b; margin-top: 10px; }
+
+  /* ============ 顶部 Tab ============ */
+  .tabs { display: flex; gap: 14px; margin: 18px 0; }
+  .tab {
+    flex: 1; padding: 22px 10px; border-radius: 26px; border: 3px solid #e2e8f0;
+    background: #f8fafc; font-size: 42px; font-weight: 700; color: #475569;
+    text-align: center; cursor: pointer; transition: all .25s ease; touch-action: manipulation;
+  }
+  .tab.active { color: #fff; border-color: transparent; transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(59,130,246,.30); }
+  .tab[data-tab="nature"].active   { background: linear-gradient(135deg,#3b82f6,#60a5fa); }
+  .tab[data-tab="converse"].active { background: linear-gradient(135deg,#f97316,#fb923c); }
+  .tab[data-tab="cards"].active    { background: linear-gradient(135deg,#22c55e,#4ade80); }
+
+  /* ============ 视图 ============ */
+  .view { display: none; animation: fadeIn .35s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px);} to { opacity:1; transform:none;} }
+
+  /* ============ 3D 画布区 ============ */
+  .stage-wrap {
+    position: relative; width: 100%; height: 56vh; min-height: 380px;
+    border-radius: 32px; overflow: hidden;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    border: 3px solid #e0e7ff; box-shadow: inset 0 0 40px rgba(148,163,184,.12);
+  }
+  #scene { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #scene:active { cursor: grabbing; }
+  .label-layer { position: absolute; inset: 0; pointer-events: none; }
+  .tag {
+    position: absolute; transform: translate(-50%, -130%);
+    font-size: 40px; font-weight: 900; color: #1e293b;
+    text-shadow: 0 2px 6px rgba(255,255,255,.9); white-space: nowrap;
+  }
+  .tag.A { color: #2563eb; } .tag.B { color: #ea580c; }
+  .tag.M { color: #16a34a; } .tag.P { color: #db2777; }
+  .stage-hint {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+    font-size: 32px; color: #64748b; background: rgba(255,255,255,.85);
+    padding: 10px 24px; border-radius: 20px; white-space: nowrap;
+  }
+
+  /* ============ 数据面板 ============ */
+  .panel {
+    margin-top: 22px; border-radius: 30px; padding: 28px;
+    background: #f8fafc; border: 3px dashed #cbd5e1;
+  }
+  .len-row { display: flex; gap: 18px; flex-wrap: wrap; }
+  .len-box {
+    flex: 1; min-width: 220px; background: #fff; border-radius: 24px; padding: 24px;
+    text-align: center; border: 3px solid #e2e8f0;
+  }
+  .len-box .name { font-size: 38px; color: #64748b; font-weight: 700; }
+  .len-box .val { font-size: 54px; font-weight: 900; margin-top: 8px; }
+  .len-box.pa .val { color: #2563eb; }
+  .len-box.pb .val { color: #ea580c; }
+  .verdict {
+    margin-top: 22px; padding: 26px; border-radius: 24px; font-size: 42px; font-weight: 800;
+    text-align: center; line-height: 1.5; transition: all .3s ease;
+  }
+  .verdict.ok  { background: #ecfdf5; color: #059669; border: 3px solid #6ee7b7; }
+  .verdict.no  { background: #fef2f2; color: #dc2626; border: 3px solid #fca5a5; }
+  .verdict.info{ background: #eff6ff; color: #2563eb; border: 3px solid #bfdbfe; }
+
+  /* ============ 按钮 ============ */
+  .btn-row { display: flex; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; min-width: 200px; padding: 24px 18px; border: none; border-radius: 26px;
+    font-size: 40px; font-weight: 800; color: #fff; cursor: pointer; touch-action: manipulation;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .btn:active { transform: scale(.96); }
+  .btn.blue  { background: linear-gradient(135deg,#3b82f6,#2563eb); box-shadow: 0 8px 18px rgba(37,99,235,.3); }
+  .btn.orange{ background: linear-gradient(135deg,#f97316,#ea580c); box-shadow: 0 8px 18px rgba(234,88,12,.3); }
+  .btn.green { background: linear-gradient(135deg,#22c55e,#16a34a); box-shadow: 0 8px 18px rgba(22,163,74,.3); }
+
+  /* ============ 滑块 ============ */
+  .slider-box { margin-top: 22px; background: #fff; border-radius: 24px; padding: 22px 26px; border: 3px solid #e2e8f0; }
+  .slider-box label { font-size: 38px; font-weight: 700; color: #475569; }
+  input[type=range] { width: 100%; height: 44px; margin-top: 14px; accent-color: #8b5cf6; }
+
+  /* ============ 定理卡片（3D 翻转） ============ */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+  .flip { perspective: 1600px; height: 520px; cursor: pointer; }
+  .flip-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4,.2,.2,1);
+  }
+  .flip.flipped .flip-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 32px; padding: 34px; display: flex; flex-direction: column; justify-content: center;
+    box-shadow: 0 14px 30px rgba(15,23,42,.12);
+  }
+  .face.front { color: #fff; align-items: center; text-align: center; }
+  .flip:nth-child(1) .front { background: linear-gradient(135deg,#3b82f6,#8b5cf6); }
+  .flip:nth-child(2) .front { background: linear-gradient(135deg,#f97316,#ec4899); }
+  .face.front .big { font-size: 52px; font-weight: 900; }
+  .face.front .sub { font-size: 34px; margin-top: 18px; opacity: .92; }
+  .face.back { background: #fff; border: 3px solid #e2e8f0; transform: rotateY(180deg); }
+  .face.back h3 { font-size: 42px; margin-bottom: 18px; }
+  .face.back p { font-size: 38px; line-height: 1.6; color: #334155; }
+  .face.back .sym {
+    margin-top: 20px; background: #f1f5f9; border-radius: 20px; padding: 20px;
+    font-size: 36px; line-height: 1.6; color: #0f172a;
+  }
+  .flip-hint { text-align: center; font-size: 32px; color: #94a3b8; margin: 18px 0; }
+
+  /* ============ 小结条 ============ */
+  .summary {
+    margin-top: 26px; border-radius: 28px; padding: 28px; color: #fff;
+    background: linear-gradient(135deg,#0ea5e9,#6366f1); font-size: 38px; line-height: 1.6;
+  }
+  .summary strong { font-size: 42px; }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 12px 50px; }
+    header h1 { font-size: 46px; }
+    .tab { font-size: 34px; padding: 18px 6px; }
+    .len-box .val { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📐 线段的垂直平分线</h1>
+  <p>性质定理 · 判定定理 · 3D 互动探究</p>
+</header>
+
+<!-- ============ Tab 切换 ============ -->
+<nav class="tabs">
+  <div class="tab active" data-tab="nature">🔵 性质定理</div>
+  <div class="tab" data-tab="converse">🟠 判定定理</div>
+  <div class="tab" data-tab="cards">🟢 定理卡片</div>
+</nav>
+
+<!-- ============ 视图：性质 / 判定（共用 3D 画布） ============ -->
+<section class="view active" id="view-stage">
+  <div class="stage-wrap">
+    <canvas id="scene"></canvas>
+    <div class="label-layer">
+      <div class="tag A" id="labA">A</div>
+      <div class="tag B" id="labB">B</div>
+      <div class="tag M" id="labM">M</div>
+      <div class="tag P" id="labP">P</div>
+    </div>
+    <div class="stage-hint" id="stageHint">拖拽空白处旋转视角 · 拖动粉点 P 探究</div>
+  </div>
+
+  <div class="panel">
+    <div class="len-row">
+      <div class="len-box pa"><div class="name">PA 的长度</div><div class="val" id="lenPA">—</div></div>
+      <div class="len-box pb"><div class="name">PB 的长度</div><div class="val" id="lenPB">—</div></div>
+    </div>
+    <div class="verdict info" id="verdict">拖动点 P，观察 PA 与 PB 的关系</div>
+
+    <div class="slider-box" id="sliderBox">
+      <label>🎚️ 沿垂直平分线移动点 P</label>
+      <input type="range" id="pSlider" min="-350" max="350" value="0">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn blue" id="btnAuto">▶ 自动演示</button>
+      <button class="btn orange" id="btnReset">🔄 重置点 P</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：定理卡片 ============ -->
+<section class="view" id="view-cards">
+  <div class="flip-hint">👆 点击卡片翻转，查看定理内容与符号语言</div>
+  <div class="cards">
+    <div class="flip" data-flip>
+      <div class="flip-inner">
+        <div class="face front">
+          <div class="big">🔵 性质定理</div>
+          <div class="sub">垂直平分线上的点<br>到两端点距离……？</div>
+        </div>
+        <div class="face back">
+          <h3>🔵 性质定理</h3>
+          <p>线段垂直平分线上的点，到这条线段两个端点的距离<strong>相等</strong>。</p>
+          <div class="sym">符号语言：<br>∵ 直线 l 垂直平分 AB，点 P 在 l 上<br>∴ PA = PB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" data-flip>
+      <div class="flip-inner">
+        <div class="face front">
+          <div class="big">🟠 判定定理</div>
+          <div class="sub">距离相等的点<br>在垂直平分线上……？</div>
+        </div>
+        <div class="face back">
+          <h3>🟠 判定定理</h3>
+          <p>到一条线段两个端点距离相等的点，<strong>在</strong>这条线段的垂直平分线上。</p>
+          <div class="sym">符号语言：<br>∵ PA = PB<br>∴ 点 P 在线段 AB 的垂直平分线上</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary">
+    💡 <strong>一句话记住：</strong>垂直平分线可以看作是「到线段两端点距离相等」的所有点组成的集合——性质是「在线上 → 距离相等」，判定是「距离相等 → 在线上」，正好互为逆命题！
+  </div>
+</section>
+
+<script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+/* ============================================================
+ * 一、全局状态
+ * ============================================================ */
+const state = {
+  mode: 'nature',          // nature 性质 | converse 判定
+  P: new THREE.Vector3(0, 0, 1.6),
+  theta: 0.6, phi: 1.05, radius: 9.5,
+  auto: false, draggingP: false, rotating: false,
+  lastX: 0, lastY: 0
+};
+
+// 线段 AB：A(-3,0,0)  B(3,0,0)  M(0,0,0)；垂直平分线 l 沿 z 轴
+const A = new THREE.Vector3(-3, 0, 0);
+const B = new THREE.Vector3(3, 0, 0);
+const M = new THREE.Vector3(0, 0, 0);
+
+/* ============================================================
+ * 二、Three.js 场景搭建
+ * ============================================================ */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const dirLight = new THREE.DirectionalLight(0xffffff, 0.7);
+dirLight.position.set(5, 10, 6);
+scene.add(dirLight);
+
+// —— 材质 ——
+const matA = new THREE.MeshPhongMaterial({ color: 0x2563eb, shininess: 80 });
+const matB = new THREE.MeshPhongMaterial({ color: 0xea580c, shininess: 80 });
+const matM = new THREE.MeshPhongMaterial({ color: 0x16a34a, shininess: 80 });
+const matP = new THREE.MeshPhongMaterial({ color: 0xdb2777, shininess: 90 });
+const matAB = new THREE.MeshPhongMaterial({ color: 0x334155 });
+const matL  = new THREE.MeshPhongMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.55 });
+
+// —— 端点球 ——
+function makeSphere(pos, mat, r) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 32), mat);
+  m.position.copy(pos); scene.add(m); return m;
+}
+const sphereA = makeSphere(A, matA, 0.28);
+const sphereB = makeSphere(B, matB, 0.28);
+const sphereM = makeSphere(M, matM, 0.18);
+const sphereP = makeSphere(state.P, matP, 0.3);
+
+// —— 两点之间连线（圆柱） ——
+function linkBetween(p1, p2, mat, radius) {
+  const dir = new THREE.Vector3().subVectors(p2, p1);
+  const len = dir.length();
+  const geo = new THREE.CylinderGeometry(radius, radius, len, 16);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.copy(p1).addScaledVector(dir, 0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  scene.add(mesh); return mesh;
+}
+linkBetween(A, B, matAB, 0.09);                 // AB
+linkBetween(new THREE.Vector3(0,0,-4.6), new THREE.Vector3(0,0,4.6), matL, 0.05); // l
+
+// —— 直角标记（M 处，AB⊥l） ——
+const rightAngle = new THREE.Group();
+const raMat = new THREE.MeshBasicMaterial({ color: '#16a34a' });
+function raSeg(p1, p2) {
+  const d = new THREE.Vector3().subVectors(p2, p1);
+  const g = new THREE.CylinderGeometry(0.03, 0.03, d.length(), 8);
+  const m = new THREE.Mesh(g, raMat);
+  m.position.copy(p1).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize());
+  rightAngle.add(m);
+}
+raSeg(new THREE.Vector3(0.35,0,0), new THREE.Vector3(0.35,0,0.35));
+raSeg(new THREE.Vector3(0.35,0,0.35), new THREE.Vector3(0,0,0.35));
+scene.add(rightAngle);
+
+// —— PA / PB 动态连线（复用网格，仅更新位置 / 朝向 / 长度） ——
+const matPA = new THREE.MeshPhongMaterial({ color: 0x2563eb });
+const matPB = new THREE.MeshPhongMaterial({ color: 0xea580c });
+
+function makeLink(mat, radius) {
+  const geo = new THREE.CylinderGeometry(radius, radius, 1, 16);
+  const mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh); return mesh;
+}
+const linkPA = makeLink(matPA, 0.06);
+const linkPB = makeLink(matPB, 0.06);
+
+function updateLink(mesh, p1, p2) {
+  const dir = new THREE.Vector3().subVectors(p2, p1);
+  const len = dir.length();
+  mesh.position.copy(p1).addScaledVector(dir, 0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  mesh.scale.y = len;
+}
+function refreshLinks() {
+  updateLink(linkPA, A, state.P);
+  updateLink(linkPB, B, state.P);
+}
+
+// —— 地面辅助网格（淡淡） ——
+const grid = new THREE.GridHelper(10, 20, 0xe2e8f0, 0xf1f5f9);
+grid.position.y = -0.02;
+scene.add(grid);
+
+/* ============================================================
+ * 三、相机与尺寸自适应
+ * ============================================================ */
+function updateCamera() {
+  const { theta, phi, radius } = state;
+  camera.position.set(
+    radius * Math.sin(phi) * Math.sin(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.cos(theta)
+  );
+  camera.lookAt(0, 0, 0);
+}
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ============================================================
+ * 四、触屏 / 鼠标交互：旋转视角 + 拖动 P
+ * ============================================================ */
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+function setPointer(e) {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  setPointer(e);
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObject(sphereP);
+  if (hit.length) { state.draggingP = true; }
+  else { state.rotating = true; state.lastX = e.clientX; state.lastY = e.clientY; }
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (state.draggingP) {
+    setPointer(e);
+    raycaster.setFromCamera(pointer, camera);
+    const pt = new THREE.Vector3();
+    if (raycaster.ray.intersectPlane(groundPlane, pt)) {
+      pt.y = 0;
+      if (state.mode === 'nature') {
+        pt.x = 0;                                  // 性质模式：只能沿 l 滑动
+        pt.z = THREE.MathUtils.clamp(pt.z, -4.2, 4.2);
+      } else {
+        pt.x = THREE.MathUtils.clamp(pt.x, -4.2, 4.2);
+        pt.z = THREE.MathUtils.clamp(pt.z, -4.2, 4.2);
+      }
+      state.P.copy(pt);
+      state.auto = false;
+      syncSlider();
+    }
+  } else if (state.rotating) {
+    const dx = e.clientX - state.lastX, dy = e.clientY - state.lastY;
+    state.lastX = e.clientX; state.lastY = e.clientY;
+    state.theta -= dx * 0.008;
+    state.phi = THREE.MathUtils.clamp(state.phi - dy * 0.008, 0.25, 1.45);
+  }
+});
+
+function endPointer(e) {
+  state.draggingP = false; state.rotating = false;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+
+/* ============================================================
+ * 五、UI：Tab / 滑块 / 按钮 / 结论
+ * ============================================================ */
+const $ = (id) => document.getElementById(id);
+const lenPA = $('lenPA'), lenPB = $('lenPB'), verdict = $('verdict');
+const pSlider = $('pSlider'), stageHint = $('stageHint');
+
+function switchMode(mode) {
+  state.mode = mode;
+  state.auto = false;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === (mode === 'cards' ? 'cards' : mode)));
+  $('view-stage').classList.toggle('active', mode !== 'cards');
+  $('view-cards').classList.toggle('active', mode === 'cards');
+  if (mode === 'nature') {
+    stageHint.textContent = '拖拽空白处旋转视角 · 拖动粉点 P 沿 l 滑动';
+    pSlider.parentElement.style.display = 'block';
+  } else if (mode === 'converse') {
+    stageHint.textContent = '拖拽空白处旋转视角 · 自由拖动粉点 P，看看什么时候 PA=PB';
+    pSlider.parentElement.style.display = 'none';
+    // 判定模式给一个偏开的初始位置
+    state.P.set(1.6, 0, 1.2);
+  }
+  syncSlider();
+  resize();
+}
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    const tab = t.dataset.tab;
+    if (tab === 'cards') switchMode('cards');
+    else switchMode(tab);
+  });
+});
+
+// 滑块（性质模式沿 l 移动）
+function syncSlider() {
+  pSlider.value = Math.round(state.P.z * 100);
+}
+pSlider.addEventListener('input', () => {
+  state.P.set(0, 0, Number(pSlider.value) / 100);
+  state.auto = false;
+});
+
+// 自动演示
+$('btnAuto').addEventListener('click', () => { state.auto = !state.auto; });
+// 重置
+$('btnReset').addEventListener('click', () => {
+  state.auto = false;
+  if (state.mode === 'nature') state.P.set(0, 0, 1.6);
+  else state.P.set(1.6, 0, 1.2);
+  syncSlider();
+});
+
+// 卡片翻转
+document.querySelectorAll('[data-flip]').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+/* ============================================================
+ * 六、标签投影 + 数据刷新
+ * ============================================================ */
+function projectToScreen(v) {
+  const p = v.clone().project(camera);
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (p.x * 0.5 + 0.5) * rect.width,
+    y: (-p.y * 0.5 + 0.5) * rect.height,
+    visible: p.z < 1
+  };
+}
+function placeLabel(id, v) {
+  const el = $(id), s = projectToScreen(v);
+  el.style.left = s.x + 'px';
+  el.style.top = s.y + 'px';
+  el.style.display = s.visible ? 'block' : 'none';
+}
+
+function refreshData() {
+  const pa = state.P.distanceTo(A);
+  const pb = state.P.distanceTo(B);
+  lenPA.textContent = pa.toFixed(2);
+  lenPB.textContent = pb.toFixed(2);
+
+  const eq = Math.abs(pa - pb) < 0.05;
+  if (state.mode === 'nature') {
+    verdict.className = 'verdict ok';
+    verdict.innerHTML = '✅ ∵ 点 P 在 l 上，∴ <strong>PA = PB</strong>（性质定理）';
+  } else if (eq) {
+    verdict.className = 'verdict ok';
+    verdict.innerHTML = '🎉 <strong>PA = PB</strong>，点 P 在线段 AB 的垂直平分线上！（判定定理）';
+  } else {
+    verdict.className = 'verdict no';
+    verdict.innerHTML = '❌ PA ≠ PB，点 P <strong>不在</strong> AB 的垂直平分线上';
+  }
+}
+
+/* ============================================================
+ * 七、渲染循环
+ * ============================================================ */
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // 自动演示：P 沿 l 来回滑动
+  if (state.auto && state.mode === 'nature') {
+    state.P.set(0, 0, Math.sin(t * 1.2) * 3.2);
+    syncSlider();
+  }
+
+  sphereP.position.copy(state.P);
+  refreshLinks();
+  updateCamera();
+  refreshData();
+
+  placeLabel('labA', A); placeLabel('labB', B);
+  placeLabel('labM', M); placeLabel('labP', state.P);
+
+  renderer.render(scene, camera);
+}
+resize();
+animate();
+</script>
+</body>
+</html>
